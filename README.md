@@ -1,8 +1,33 @@
 # Astro on Netlify Platform Starter
 
-[Live Demo](https://astro-platform-starter.netlify.app/)
+This repository is a copy of Netlify’s Astro platform starter. The examples pair Astro pages with Netlify edge rewrites, image delivery, cache revalidation and blob storage.
+
+[Original Netlify template](https://github.com/netlify-templates/astro-platform-starter) · [Upstream live demo](https://astro-platform-starter.netlify.app/)
+
+### Explore the examples
+
+| Feature | Start here |
+| --- | --- |
+| Geographical rewrite | [Edge function](netlify/edge-functions/rewrite.js) and [edge page](src/pages/edge/index.astro) |
+| Image delivery | [Image CDN example](src/pages/image-cdn.astro) |
+| Blob storage | [Shape editor](src/pages/blobs/index.astro) and [blob API](src/pages/api/blob.ts) |
+| Cache revalidation | [Revalidation example](src/pages/revalidation.astro) and [API handler](src/pages/api/revalidate.ts) |
+
+For a build check from a clean clone, use `npm ci` followed by `npm run build`. This verifies the checked-in lockfile and Astro’s production compilation. The provider-backed examples use the Netlify development setup described below.
 
 A modern starter based on Astro.js, Tailwind, and [Netlify Core Primitives](https://docs.netlify.com/core/overview/#develop) (Edge Functions, Image CDN, Blob Store).
+
+## Verify shape uploads
+
+The Blobs example keeps the current shape available for retry when a save fails. Its status message announces progress and confirmation. The browser test exercises the compiled example against local HTTP responses for slow, failed and successful uploads.
+
+```sh
+npm ci
+npx playwright install chromium
+npm run test:upload
+```
+
+An existing Chrome installation can be used by setting `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome` when running the test.
 
 ## Astro Commands
 
