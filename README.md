@@ -17,6 +17,18 @@ For a build check from a clean clone, use `npm ci` followed by `npm run build`. 
 
 A modern starter based on Astro.js, Tailwind, and [Netlify Core Primitives](https://docs.netlify.com/core/overview/#develop) (Edge Functions, Image CDN, Blob Store).
 
+## Verify shape uploads
+
+The Blobs example keeps the current shape available for retry when a save fails. Its status message announces progress and confirmation. The browser test exercises the compiled example against local HTTP responses for slow, failed and successful uploads.
+
+```sh
+npm ci
+npx playwright install chromium
+npm run test:upload
+```
+
+An existing Chrome installation can be used by setting `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome` when running the test.
+
 ## Astro Commands
 
 All commands are run from the root of the project, from a terminal:

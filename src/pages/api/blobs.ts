@@ -11,11 +11,7 @@ export const POST: APIRoute = async ({ request }) => {
     const blobStore = getStore('shapes');
     const key = parameters.name;
     await blobStore.setJSON(key, parameters);
-    return new Response(
-        JSON.stringify({
-            message: `Stored shape "${key}"`
-        })
-    );
+    return Response.json({ key, message: `Stored shape "${key}"` });
 };
 
 export const GET: APIRoute = async ({ request }) => {
